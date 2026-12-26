@@ -3,6 +3,8 @@
 Android app that transcribes Hebrew WhatsApp voice messages **on the phone itself**. Free, with no
 account and no server: the recordings never leave the device.
 
+**[Download the latest APK](https://github.com/SirSpacePickle/tamlil-android/releases/latest)**
+
 Long-press a voice message in WhatsApp → Share → **תמלול הודעה**. The transcript opens in a popup over
 the chat, and is also kept as a notification and in the app's history.
 

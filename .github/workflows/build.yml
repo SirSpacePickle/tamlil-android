@@ -1,5 +1,6 @@
 name: Build APK
 
+# Every push builds an APK. Pushing a tag such as v1.13.0 also publishes it as a release.
 # Pushes and manual runs only. Pull requests are left out on purpose: they would run other people's code.
 on:
   push:
@@ -22,11 +23,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      name: ${{ steps.apk.outputs.name }}
     steps:
       # Actions are pinned to commits because this job can read the signing key.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check that the tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's/^val appVersion = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match appVersion $version in app/build.gradle.kts"
+            exit 1
+          fi
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -93,3 +105,46 @@ jobs:
           path: dist/*.apk
           if-no-files-found: error
           retention-days: 30
+
+  # Separate job, so that the only job allowed to publish never sees the signing key.
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.build.outputs.name }}
+          path: dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          apk="dist/Tamlil-${TAG#v}.apk"
+          if [ ! -f "$apk" ]; then
+            echo "::error::No APK signed with the release key. Check the repository secrets."
+            exit 1
+          fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # made by hand on the website: add the APK only if it has none, never replace one
+            if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -q '\.apk$'; then
+              echo "Release $TAG already has an APK."
+            else
+              gh release upload "$TAG" "$apk"
+            fi
+            exit 0
+          fi
+          cat > notes.md <<'NOTES'
+          Transcribes Hebrew WhatsApp voice messages on the phone itself.
+
+          - Requires Android 10+ and a recent flagship-class chip. On older chips the app crashes when it starts transcribing.
+          - On first launch it downloads the Hebrew model (1.6 GB), so use Wi-Fi.
+          - To use: long-press a voice message in WhatsApp → Share → תמלול הודעה
+          NOTES
+          gh release create "$TAG" "$apk" --verify-tag --title "Tamlil ${TAG#v}" --notes-file notes.md --generate-notes
