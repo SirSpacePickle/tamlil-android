@@ -1,5 +1,5 @@
-// Trimmed copy of whisper.cpp/examples/quantize/quantize.cpp (MIT), used to shrink
-// the downloaded f16 model to Q5_0 once, on the phone.
+// Trimmed copy of whisper.cpp/examples/quantize/quantize.cpp, used to shrink the downloaded
+// f16 model on the phone. MIT License, Copyright (c) 2023-2026 The ggml authors (full text: LICENSE).
 #include "ggml.h"
 #include "common-ggml.h"
 

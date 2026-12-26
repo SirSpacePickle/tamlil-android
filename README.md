@@ -47,9 +47,13 @@ Without a keystore the APK is signed with your debug key. To use your own key, p
 
 GitHub Actions also builds every push; the APK is attached to the run under **Actions**.
 
+## License
+
+[MIT](LICENSE).
+
 ## Third-party
 
-- whisper.cpp / ggml: MIT. `app/src/main/cpp/quantize.cpp` is adapted from its `quantize` example.
+- whisper.cpp / ggml: MIT, Copyright (c) 2023-2026 The ggml authors. `app/src/main/cpp/quantize.cpp` is adapted from its `quantize` example.
 - KleidiAI: Apache-2.0 (downloaded by ggml's build).
 - ivrit.ai model: Apache-2.0 (downloaded by the app, not included here).
 
