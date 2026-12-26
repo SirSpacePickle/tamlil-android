@@ -12,7 +12,9 @@ See README.md for what it does and how to build. **This repository is public.**
   The version is part of the APK file name (`Tamlil-1.12.4.apk`).
 - **Signing:** updates install only if signed with the original key. CI takes it from the repository secrets
   `TAMLIL_KEYSTORE_BASE64` and `TAMLIL_KEYSTORE_PASSWORD`. A `-debugkey` APK can't update the installed app.
-- **Releasing:** raise the version, push to `main`, wait for the build to pass, then push a tag that matches the
+- **Changelog:** add every change a user would notice to `CHANGELOG.md` under "Unreleased", in plain English.
+- **Releasing:** raise the version, rename "Unreleased" in `CHANGELOG.md` to `<version> - <date>` with a new empty
+  "Unreleased" above it (the release fails without that section), push to `main`, wait for the build to pass, then push a tag that matches the
   version: `git tag v1.13.0 && git push origin v1.13.0`. CI builds it and publishes the release with the APK. This is
   public, so tag only when asked to release. The release text is in `.github/workflows/build.yml`.
 - **No fake progress.** Show only measured progress; no estimates from elapsed time.
