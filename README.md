@@ -1,4 +1,4 @@
-# Tamlil (תמלול)
+# Tamlil (תמליל)
 
 Android app that transcribes Hebrew WhatsApp voice messages **on the phone itself**. Free, with no
 account and no server: the recordings never leave the device.

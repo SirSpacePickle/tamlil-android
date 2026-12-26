@@ -12,7 +12,7 @@ object ShareShortcut {
     fun publish(ctx: Context) {
         runCatching {
             val s = ShortcutInfoCompat.Builder(ctx, "transcribe")
-                .setShortLabel("תמלול")
+                .setShortLabel("תמליל")
                 .setLongLabel("תמלול הודעה קולית")
                 .setIcon(IconCompat.createWithResource(ctx, R.mipmap.ic_launcher))
                 .setIntent(Intent(ctx, MainActivity::class.java).setAction(Intent.ACTION_VIEW))

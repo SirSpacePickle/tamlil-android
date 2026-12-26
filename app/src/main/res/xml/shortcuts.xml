@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Puts "תמלול" in the Direct Share row at the top of the share sheet -->
+    <!-- Puts "תמליל" in the Direct Share row at the top of the share sheet -->
     <share-target android:targetClass="com.spacepickle.tamlil.ui.ShareActivity">
         <data android:mimeType="audio/*" />
         <data android:mimeType="application/ogg" />

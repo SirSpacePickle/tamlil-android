@@ -37,7 +37,7 @@ fun TamlilTheme(content: @Composable () -> Unit) {
 
 fun shareText(ctx: Context, text: String) {
     ctx.startActivity(Intent.createChooser(
-        Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "שיתוף התמלול"
+        Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "שיתוף התמליל"
     ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 

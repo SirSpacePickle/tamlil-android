@@ -74,7 +74,7 @@ private fun Screen() {
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("תמלול", fontWeight = FontWeight.Bold) }, actions = {
+            TopAppBar(title = { Text("תמליל", fontWeight = FontWeight.Bold) }, actions = {
                 if (ModelManager.anyReady(ctx)) IconButton(onClick = { picker.launch(arrayOf("audio/*", "video/*", "application/ogg")) }) {
                     Icon(Icons.Outlined.AudioFile, "תמלל קובץ")
                 }
@@ -115,7 +115,7 @@ private fun HowTo() {
         Column(Modifier.padding(16.dp)) {
             Text("איך משתמשים", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(6.dp))
-            Text("1. בוואטסאפ, לחיצה ארוכה על הודעה קולית (אפשר לסמן כמה)\n2. שיתוף ←  תמלול הודעה\n3. התמלול יופיע בחלון קופץ, בהתראה וכאן בהיסטוריה\n\nהודעה שכבר תומללה תוצג מיד מההיסטוריה.")
+            Text("1. בוואטסאפ, לחיצה ארוכה על הודעה קולית (אפשר לסמן כמה)\n2. שיתוף ←  תמלול הודעה\n3. התמליל יופיע בחלון קופץ, בהתראה וכאן בהיסטוריה\n\nהודעה שכבר תומללה תוצג מיד מההיסטוריה.")
         }
     }
 }

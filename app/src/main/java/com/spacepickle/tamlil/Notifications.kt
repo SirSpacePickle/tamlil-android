@@ -16,8 +16,8 @@ object Notifications {
     fun createChannels(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CH_RESULT, "תמלולים", NotificationManager.IMPORTANCE_HIGH)
-                .apply { description = "התמלול של כל הודעה קולית" })
+            NotificationChannel(CH_RESULT, "תמלילים", NotificationManager.IMPORTANCE_HIGH)
+                .apply { description = "התמליל של כל הודעה קולית" })
         nm.createNotificationChannel(
             NotificationChannel(CH_WORK, "עבודה ברקע", NotificationManager.IMPORTANCE_LOW)
                 .apply { description = "התקדמות תמלול והורדת מודל" })

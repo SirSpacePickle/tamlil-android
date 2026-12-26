@@ -19,7 +19,7 @@ class CopyReceiver : BroadcastReceiver() {
 
 fun copyToClipboard(ctx: Context, text: String) {
     ctx.getSystemService(ClipboardManager::class.java)
-        .setPrimaryClip(ClipData.newPlainText("תמלול", text))
+        .setPrimaryClip(ClipData.newPlainText("תמליל", text))
     // Android 13+ shows its own confirmation
     if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(ctx, "הועתק", Toast.LENGTH_SHORT).show()
 }

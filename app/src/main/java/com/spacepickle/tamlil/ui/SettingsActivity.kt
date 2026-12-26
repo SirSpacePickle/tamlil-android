@@ -129,7 +129,7 @@ private fun AboutCard() {
         Column(Modifier.padding(16.dp)) {
             Text("אודות", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(6.dp))
-            Text("תמלול $version", style = MaterialTheme.typography.bodyMedium)
+            Text("תמליל $version", style = MaterialTheme.typography.bodyMedium)
             Text("התמלול רץ על הטלפון בלבד. מודל עברי של ivrit.ai (Apache-2.0), מנוע whisper.cpp (MIT).",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
