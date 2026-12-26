@@ -1,0 +1,95 @@
+name: Build APK
+
+# Pushes and manual runs only. Pull requests are left out on purpose: they would run other people's code.
+on:
+  push:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # SHA-256 of the app's signing certificate (public). An APK signed with another key can't update the installed app.
+  SIGNING_CERT: 75c7d796d8382a591ee3dd862c29e4409e7d0fb03140793cf1cfd5ed2049d19d
+  WHISPER_COMMIT: c331e9ca30b539cb5104150cabd654b6d6cd011c
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # Actions are pinned to commits because this job can read the signing key.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Install Android SDK packages
+        run: |
+          set +o pipefail
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+
+      - name: Get whisper.cpp
+        run: |
+          git init -q third_party/whisper.cpp
+          cd third_party/whisper.cpp
+          git fetch -q --depth 1 https://github.com/ggml-org/whisper.cpp "$WHISPER_COMMIT"
+          git checkout -q FETCH_HEAD
+
+      - name: Restore the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TAMLIL_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            mkdir -p keystore
+            printf '%s' "$KEYSTORE_BASE64" | base64 -di > keystore/tamlil.jks
+          else
+            echo "::warning::No signing key in the repository secrets. This APK will not install over the released app."
+          fi
+
+      - name: Build
+        env:
+          ORG_GRADLE_PROJECT_TAMLIL_STORE_PASSWORD: ${{ secrets.TAMLIL_KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_TAMLIL_KEY_PASSWORD: ${{ secrets.TAMLIL_KEYSTORE_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -rf keystore
+
+      - name: Check the signature and name the APK
+        id: apk
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk)
+          name=$(basename "$apk" .apk)
+          cert=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          if [ "$cert" != "$SIGNING_CERT" ]; then
+            if [ -n "$HAS_KEY" ]; then echo "::error::Signed with an unexpected key: $cert"; exit 1; fi
+            name="$name-debugkey"
+          fi
+          mkdir -p dist && cp "$apk" "dist/$name.apk"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+        env:
+          HAS_KEY: ${{ secrets.TAMLIL_KEYSTORE_BASE64 != '' && '1' || '' }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 30

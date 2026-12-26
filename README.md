@@ -43,6 +43,8 @@ Without a keystore the APK is signed with your debug key. To use your own key, p
 `keystore/tamlil.jks` (alias `tamlil`) and set `TAMLIL_STORE_PASSWORD` and `TAMLIL_KEY_PASSWORD` in
 `~/.gradle/gradle.properties`.
 
+GitHub Actions also builds every push; the APK is attached to the run under **Actions**.
+
 ## Third-party
 
 - whisper.cpp / ggml: MIT. `app/src/main/cpp/quantize.cpp` is adapted from its `quantize` example.
