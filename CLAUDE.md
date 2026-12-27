@@ -7,6 +7,8 @@ See README.md for what it does and how to build. **This repository is public.**
 
 - **Commits:** author and committer are `SirSpacePickle <SirSpacePickle@users.noreply.github.com>`. Never use a real
   name or personal email, in commits or in files. Check `git config user.email` before committing.
+- **Before every push** run `bash .github/check-privacy.sh`. CI runs it too, but by then the push is already public. It
+  finds email addresses and key files, not other private details: read the diff for those, this file included.
 - **Never commit** `keystore/`, passwords, `local.properties`, or transcripts and recordings of real messages.
 - **Version:** every APK that gets installed needs a higher `versionCode` and `versionName` in `app/build.gradle.kts`.
   The version is part of the APK file name (`Tamlil-1.13.1.apk`).
@@ -48,8 +50,8 @@ Measured on a Dimensity 9500 phone with one 15 s message. Later runs were on a l
 ## Tried and rejected: don't bring back without asking
 
 - Automatic transcription through notification access: Play Protect blocks installing the APK.
-- Watching WhatsApp's folder for new files: unwanted, and voice messages aren't auto-downloaded.
-- An accessibility button inside WhatsApp: it worked, but wasn't liked, and needs Play Protect paused to install.
+- Watching WhatsApp's folder for new files: rejected, because it only works when WhatsApp downloads media automatically.
+- An accessibility button inside WhatsApp: rejected, because Play Protect has to be paused to install it.
 - Streaming the text while it is written: too jumpy.
 
 ## Known problems, most important first
