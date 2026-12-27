@@ -16,9 +16,10 @@ See README.md for what it does and how to build. **This repository is public.**
   `TAMLIL_KEYSTORE_BASE64` and `TAMLIL_KEYSTORE_PASSWORD`. A `-debugkey` APK can't update the installed app.
 - **Changelog:** add every change a user would notice to `CHANGELOG.md` under "Unreleased", in plain English.
 - **Releasing:** raise the version, rename "Unreleased" in `CHANGELOG.md` to `<version> - <date>` with a new empty
-  "Unreleased" above it (the release fails without that section), push to `main`, wait for the build to pass, then push a tag that matches the
-  version: `git tag v1.13.0 && git push origin v1.13.0`. CI builds it and publishes the release with the APK. This is
-  public, so tag only when asked to release. The release text is in `.github/workflows/build.yml`.
+  "Unreleased" above it (the release fails without that section), push to `main`, and wait for the build to pass. Then
+  run the **Build APK** workflow on `main` with `release` on (`gh workflow run build.yml -f release=true`, or the button
+  under Actions). It builds, creates the tag and publishes. Pushing a matching tag (`v1.13.0`) also works. Releases are
+  public: do this only when asked to release that version.
 - **No fake progress.** Show only measured progress; no estimates from elapsed time.
 - The app is called **תמליל** (Tamlil, "transcript"). **תמלול** is the action of transcribing: keep the two apart.
 - UI text is Hebrew, right to left. Join labels that mix numbers and Latin text with `rtlJoin()` (`ui/Theme.kt`),
