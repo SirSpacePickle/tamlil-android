@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil.ui
+package com.sirspacepickle.tamlil.ui
 
 import android.content.Context
 import android.content.Intent
@@ -11,7 +11,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.spacepickle.tamlil.engine.ModelKind
+import com.sirspacepickle.tamlil.engine.ModelKind
 
 private val Light = lightColorScheme(
     primary = Color(0xFF1F6F5C), onPrimary = Color.White,

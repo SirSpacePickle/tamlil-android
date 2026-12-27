@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil
+package com.sirspacepickle.tamlil
 
 import android.app.NotificationManager
 import android.content.BroadcastReceiver

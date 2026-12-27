@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil
+package com.sirspacepickle.tamlil
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -6,7 +6,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-import com.spacepickle.tamlil.ui.MainActivity
+import com.sirspacepickle.tamlil.ui.MainActivity
 
 object Notifications {
     const val CH_RESULT = "results"

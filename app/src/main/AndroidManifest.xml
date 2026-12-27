@@ -44,7 +44,7 @@
             android:exported="true"
             android:label="@string/share_label"
             android:excludeFromRecents="true"
-            android:taskAffinity="com.spacepickle.tamlil.share"
+            android:taskAffinity="com.sirspacepickle.tamlil.share"
             android:launchMode="standard"
             android:theme="@style/Theme.Tamlil.Popup">
             <intent-filter>

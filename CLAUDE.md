@@ -9,7 +9,9 @@ See README.md for what it does and how to build. **This repository is public.**
   name or personal email, in commits or in files. Check `git config user.email` before committing.
 - **Never commit** `keystore/`, passwords, `local.properties`, or transcripts and recordings of real messages.
 - **Version:** every APK that gets installed needs a higher `versionCode` and `versionName` in `app/build.gradle.kts`.
-  The version is part of the APK file name (`Tamlil-1.12.4.apk`).
+  The version is part of the APK file name (`Tamlil-1.13.0.apk`).
+- **Package name:** `com.sirspacepickle.tamlil` since 1.13.0 (before: `com.spacepickle.tamlil`). Don't change it again:
+  a new package name is a new app, so users lose the model and history. The JNI function names in `jni.cpp` contain it.
 - **Signing:** updates install only if signed with the original key. CI takes it from the repository secrets
   `TAMLIL_KEYSTORE_BASE64` and `TAMLIL_KEYSTORE_PASSWORD`. A `-debugkey` APK can't update the installed app.
 - **Changelog:** add every change a user would notice to `CHANGELOG.md` under "Unreleased", in plain English.

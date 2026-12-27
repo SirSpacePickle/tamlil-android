@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil
+package com.sirspacepickle.tamlil
 
 import android.app.NotificationManager
 import android.app.Service
@@ -7,10 +7,10 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.IBinder
 import android.os.PowerManager
-import com.spacepickle.tamlil.engine.ModelKind
-import com.spacepickle.tamlil.engine.ModelManager
-import com.spacepickle.tamlil.engine.ModelOp
-import com.spacepickle.tamlil.engine.Transcriber
+import com.sirspacepickle.tamlil.engine.ModelKind
+import com.sirspacepickle.tamlil.engine.ModelManager
+import com.sirspacepickle.tamlil.engine.ModelOp
+import com.sirspacepickle.tamlil.engine.Transcriber
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger

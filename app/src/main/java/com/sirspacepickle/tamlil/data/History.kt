@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil.data
+package com.sirspacepickle.tamlil.data
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow

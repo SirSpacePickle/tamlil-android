@@ -111,7 +111,7 @@ static jstring utf8_to_jstring(JNIEnv * env, const std::string & s) {
 extern "C" {
 
 JNIEXPORT jlong JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeInit(JNIEnv * env, jclass, jstring path, jint extras) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeInit(JNIEnv * env, jclass, jstring path, jint extras) {
     whisper_log_set(log_cb, nullptr);
     tamlil_extra_bufts = extras; // which weight-rearranging buffers to use (load time vs speed)
     tamlil_step_cb = step_cb;
@@ -125,17 +125,17 @@ Java_com_spacepickle_tamlil_engine_WhisperLib_nativeInit(JNIEnv * env, jclass, j
 }
 
 JNIEXPORT void JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeFree(JNIEnv *, jclass, jlong ptr) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeFree(JNIEnv *, jclass, jlong ptr) {
     if (ptr) whisper_free((whisper_context *) ptr);
 }
 
 JNIEXPORT void JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeAbort(JNIEnv *, jclass) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeAbort(JNIEnv *, jclass) {
     g_abort.store(true);
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeTranscribe(
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeTranscribe(
         JNIEnv * env, jclass, jlong ptr, jfloatArray samples, jstring lang,
         jint threads, jint audioCtx, jstring prompt, jobject listener) {
     auto * ctx = (whisper_context *) ptr;
@@ -204,7 +204,7 @@ Java_com_spacepickle_tamlil_engine_WhisperLib_nativeTranscribe(
 
 /** [phase, encoder steps done] */
 JNIEXPORT jlongArray JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeProgress(JNIEnv * env, jclass) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeProgress(JNIEnv * env, jclass) {
     jlong v[3] = { (jlong) g_phase.load(), (jlong) g_enc_steps.load(), (jlong) g_enc_last.load() };
     jlongArray a = env->NewLongArray(3);
     env->SetLongArrayRegion(a, 0, 3, v);
@@ -213,7 +213,7 @@ Java_com_spacepickle_tamlil_engine_WhisperLib_nativeProgress(JNIEnv * env, jclas
 
 /** Text produced so far in the current part (finished segments + the one being written). */
 JNIEXPORT jstring JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativePartialText(JNIEnv * env, jclass) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativePartialText(JNIEnv * env, jclass) {
     std::string t;
     {
         std::lock_guard<std::mutex> lk(g_text_mu);
@@ -232,14 +232,14 @@ Java_com_spacepickle_tamlil_engine_WhisperLib_nativePartialText(JNIEnv * env, jc
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeQuantize(JNIEnv * env, jclass, jstring in, jstring out, jint ftype) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeQuantize(JNIEnv * env, jclass, jstring in, jstring out, jint ftype) {
     bool ok = tamlil_quantize(jstr(env, in), jstr(env, out), (ggml_ftype) ftype);
     LOGI("quantize -> %d", ok);
     return ok ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_spacepickle_tamlil_engine_WhisperLib_nativeSystemInfo(JNIEnv * env, jclass) {
+Java_com_sirspacepickle_tamlil_engine_WhisperLib_nativeSystemInfo(JNIEnv * env, jclass) {
     return env->NewStringUTF(whisper_print_system_info());
 }
 

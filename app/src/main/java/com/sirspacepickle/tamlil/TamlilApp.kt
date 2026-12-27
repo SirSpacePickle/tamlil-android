@@ -1,7 +1,7 @@
-package com.spacepickle.tamlil
+package com.sirspacepickle.tamlil
 
 import android.app.Application
-import com.spacepickle.tamlil.data.History
+import com.sirspacepickle.tamlil.data.History
 
 class TamlilApp : Application() {
     override fun onCreate() {

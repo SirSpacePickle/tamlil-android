@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil.ui
+package com.sirspacepickle.tamlil.ui
 
 import android.Manifest
 import android.content.Intent
@@ -29,13 +29,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.spacepickle.tamlil.WorkService
-import com.spacepickle.tamlil.copyToClipboard
-import com.spacepickle.tamlil.data.Entry
-import com.spacepickle.tamlil.data.History
-import com.spacepickle.tamlil.engine.ModelKind
-import com.spacepickle.tamlil.engine.ModelManager
-import com.spacepickle.tamlil.engine.ModelOp
+import com.sirspacepickle.tamlil.WorkService
+import com.sirspacepickle.tamlil.copyToClipboard
+import com.sirspacepickle.tamlil.data.Entry
+import com.sirspacepickle.tamlil.data.History
+import com.sirspacepickle.tamlil.engine.ModelKind
+import com.sirspacepickle.tamlil.engine.ModelManager
+import com.sirspacepickle.tamlil.engine.ModelOp
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil.ui
+package com.sirspacepickle.tamlil.ui
 
 import android.net.Uri
 import android.os.Build
@@ -22,11 +22,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
-import com.spacepickle.tamlil.copyToClipboard
-import com.spacepickle.tamlil.engine.AudioDecoder
-import com.spacepickle.tamlil.engine.ModelKind
-import com.spacepickle.tamlil.engine.ModelManager
-import com.spacepickle.tamlil.engine.Transcriber
+import com.sirspacepickle.tamlil.copyToClipboard
+import com.sirspacepickle.tamlil.engine.AudioDecoder
+import com.sirspacepickle.tamlil.engine.ModelKind
+import com.sirspacepickle.tamlil.engine.ModelManager
+import com.sirspacepickle.tamlil.engine.Transcriber
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive

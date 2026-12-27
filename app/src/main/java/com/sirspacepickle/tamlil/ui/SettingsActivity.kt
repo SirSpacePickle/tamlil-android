@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil.ui
+package com.sirspacepickle.tamlil.ui
 
 import android.content.Context
 import android.content.Intent
@@ -21,11 +21,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.spacepickle.tamlil.WorkService
-import com.spacepickle.tamlil.engine.ModelKind
-import com.spacepickle.tamlil.engine.ModelManager
-import com.spacepickle.tamlil.engine.ModelOp
-import com.spacepickle.tamlil.engine.Transcriber
+import com.sirspacepickle.tamlil.WorkService
+import com.sirspacepickle.tamlil.engine.ModelKind
+import com.sirspacepickle.tamlil.engine.ModelManager
+import com.sirspacepickle.tamlil.engine.ModelOp
+import com.sirspacepickle.tamlil.engine.Transcriber
 
 class SettingsActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)

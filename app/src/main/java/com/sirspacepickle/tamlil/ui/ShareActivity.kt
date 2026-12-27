@@ -1,4 +1,4 @@
-package com.spacepickle.tamlil.ui
+package com.sirspacepickle.tamlil.ui
 
 import android.content.Intent
 import android.net.Uri
@@ -28,12 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.spacepickle.tamlil.JobState
-import com.spacepickle.tamlil.Jobs
-import com.spacepickle.tamlil.WorkService
-import com.spacepickle.tamlil.copyToClipboard
-import com.spacepickle.tamlil.data.History
-import com.spacepickle.tamlil.engine.ModelManager
+import com.sirspacepickle.tamlil.JobState
+import com.sirspacepickle.tamlil.Jobs
+import com.sirspacepickle.tamlil.WorkService
+import com.sirspacepickle.tamlil.copyToClipboard
+import com.sirspacepickle.tamlil.data.History
+import com.sirspacepickle.tamlil.engine.ModelManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -119,7 +119,7 @@ class ShareActivity : ComponentActivity() {
     private var sharedAt = System.currentTimeMillis()
 
     private fun sendToQueue(id: Long, file: File, hash: String, force: Boolean, startedAt: Long = sharedAt) {
-        Jobs.set(id, JobState.Working(if (com.spacepickle.tamlil.engine.Transcriber.loading) "טוען את המודל…" else "מתחיל…", -1))
+        Jobs.set(id, JobState.Working(if (com.sirspacepickle.tamlil.engine.Transcriber.loading) "טוען את המודל…" else "מתחיל…", -1))
         WorkService.start(this, WorkService.ACTION_TRANSCRIBE) {
             putExtra(WorkService.EXTRA_ID, id)
             putExtra(WorkService.EXTRA_PATH, file.path)

@@ -1,6 +1,6 @@
-package com.spacepickle.tamlil
+package com.sirspacepickle.tamlil
 
-import com.spacepickle.tamlil.data.Entry
+import com.sirspacepickle.tamlil.data.Entry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update

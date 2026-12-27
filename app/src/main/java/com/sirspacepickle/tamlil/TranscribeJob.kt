@@ -1,9 +1,9 @@
-package com.spacepickle.tamlil
+package com.sirspacepickle.tamlil
 
 import android.content.Context
-import com.spacepickle.tamlil.data.Entry
-import com.spacepickle.tamlil.data.History
-import com.spacepickle.tamlil.engine.Transcriber
+import com.sirspacepickle.tamlil.data.Entry
+import com.sirspacepickle.tamlil.data.History
+import com.sirspacepickle.tamlil.engine.Transcriber
 import java.io.File
 
 /** One transcription, shared by the foreground service and the auto-transcribe fallback. */
@@ -15,7 +15,7 @@ object TranscribeJob {
     ) {
         try {
             // the same audio may have been queued twice; reuse a result that finished meanwhile
-            if (!force) History.findByHash(hash, com.spacepickle.tamlil.engine.ModelManager.selected(ctx).name)?.let {
+            if (!force) History.findByHash(hash, com.sirspacepickle.tamlil.engine.ModelManager.selected(ctx).name)?.let {
                 Jobs.set(id, JobState.Done(it, cached = true)); return
             }
             val r = Transcriber.transcribe(ctx, audio) { stage, pct, text, part ->
