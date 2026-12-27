@@ -43,7 +43,7 @@ object Notifications {
             }
             .build()
 
-    fun result(ctx: Context, id: Long, text: String, from: String, silent: Boolean) {
+    fun result(ctx: Context, id: Long, text: String, from: String) {
         val copy = PendingIntent.getBroadcast(
             ctx, id.toInt(),
             Intent(ctx, CopyReceiver::class.java).putExtra("text", text).putExtra("nid", id.toInt()),
@@ -55,11 +55,14 @@ object Notifications {
             .setStyle(NotificationCompat.BigTextStyle().bigText(text.ifBlank { "(לא זוהה דיבור)" }))
             .setContentIntent(openApp(ctx))
             .setAutoCancel(true)
-            .setSilent(silent)
             .addAction(0, "העתק", copy)
             .build()
         ctx.getSystemService(NotificationManager::class.java).notify(id.toInt(), n)
     }
+
+    /** Removes a job's result or error notification, once its popup shows the same thing. */
+    fun clear(ctx: Context, id: Long) =
+        ctx.getSystemService(NotificationManager::class.java).cancel(id.toInt())
 
     fun error(ctx: Context, id: Long, msg: String) {
         val n = NotificationCompat.Builder(ctx, CH_RESULT)

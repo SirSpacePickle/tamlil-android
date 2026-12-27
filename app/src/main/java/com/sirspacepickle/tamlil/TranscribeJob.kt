@@ -28,7 +28,8 @@ object TranscribeJob {
                 totalSeconds = (System.currentTimeMillis() - startedAtMs) / 1000.0)
             History.add(entry)
             Jobs.set(id, JobState.Done(entry))
-            Notifications.result(ctx, id, r.text, from, silent = Jobs.visible.contains(id))
+            // the popup already shows the text; notify only if it was closed or left before the end
+            if (!Jobs.visible.contains(id)) Notifications.result(ctx, id, r.text, from)
         } catch (e: Throwable) {
             val msg = e.message ?: e.javaClass.simpleName
             Jobs.set(id, JobState.Error(msg))

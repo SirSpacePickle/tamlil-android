@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersion = "1.13.0"
+val appVersion = "1.13.1"
 
 android {
     namespace = "com.sirspacepickle.tamlil"
@@ -15,7 +15,7 @@ android {
         applicationId = "com.sirspacepickle.tamlil"
         minSdk = 29
         targetSdk = 35
-        versionCode = 36
+        versionCode = 37
         versionName = appVersion
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild { cmake { arguments += listOf("-DANDROID_STL=c++_shared") } }

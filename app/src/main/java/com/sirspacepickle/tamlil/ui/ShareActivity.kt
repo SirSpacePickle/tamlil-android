@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.sirspacepickle.tamlil.JobState
 import com.sirspacepickle.tamlil.Jobs
+import com.sirspacepickle.tamlil.Notifications
 import com.sirspacepickle.tamlil.WorkService
 import com.sirspacepickle.tamlil.copyToClipboard
 import com.sirspacepickle.tamlil.data.History
@@ -280,7 +281,11 @@ class ShareActivity : ComponentActivity() {
         out to md.digest().joinToString("") { "%02x".format(it) }
     }.getOrNull()
 
-    override fun onResume() { super.onResume(); jobIds.forEach { Jobs.visible.add(it) } }
+    override fun onResume() {
+        super.onResume()
+        // back in the popup (e.g. after the screen was off): it shows the result, so drop the notification
+        jobIds.forEach { Jobs.visible.add(it); Notifications.clear(this, it) }
+    }
     override fun onPause() { jobIds.forEach { Jobs.visible.remove(it) }; super.onPause() }
     override fun onSaveInstanceState(outState: Bundle) { super.onSaveInstanceState(outState); outState.putLongArray("jobs", jobIds) }
 

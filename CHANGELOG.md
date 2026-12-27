@@ -4,6 +4,11 @@ The section of each version is copied into its GitHub release.
 
 ## Unreleased
 
+## 1.13.1 - 2026-12-28
+
+- No more notification when the popup is open and already shows the transcript. It still arrives if you close the popup
+  before the transcription finishes.
+
 ## 1.13.0 - 2026-12-27
 
 - The package name is now `com.sirspacepickle.tamlil`. **Android treats this as a new app:** it installs next to

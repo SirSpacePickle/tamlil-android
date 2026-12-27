@@ -6,7 +6,7 @@ account and no server: the recordings never leave the device.
 **[Download the latest APK](https://github.com/SirSpacePickle/tamlil-android/releases/latest)**
 
 Long-press a voice message in WhatsApp → Share → **תמלול הודעה**. The transcript opens in a popup over
-the chat, and is also kept as a notification and in the app's history.
+the chat, and is kept in the app's history. Close the popup early and the transcript arrives as a notification instead.
 
 - Several messages can be shared at once; they are transcribed in order.
 - A message that was already transcribed is shown from the history right away.
